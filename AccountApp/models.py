@@ -13,6 +13,9 @@ class Doctor(User):
     updated_at=models.DateTimeField(auto_now=True)
     #related_name permet de définir le nom utilisé pour accéder à la relation depuis l'autre modèle.
     specialities=models.ManyToManyField("AccountApp.Speciality", related_name="doctors")
+    class Meta:
+            verbose_name_plural="Doctors"
+            verbose_name="Doctor"
 
 number_validator=RegexValidator(regex=r'^\d{8}$', message='this number must be exactly 8 digits.')
 
@@ -26,11 +29,17 @@ class Patient(User):
     birth_date=models.DateField(validators=[validate_birth_date])
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+                verbose_name_plural="Patients"
+                verbose_name="Patient"
 
 class Speciality(models.Model):
     name=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
     #doctors=models.ManyToManyField("AccountApp.Doctor")
-    
-
+    class Meta:
+        verbose_name_plural="Specialities"
+        verbose_name="Speciality"
+    def __str__(self):
+        return f"le rdv est pour la raison {self.reason}"
